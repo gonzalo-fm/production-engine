@@ -1,9 +1,12 @@
 import { Shell } from "@/components/Shell";
-import { suggested } from "@/lib/sample-data";
+import { loadDashboard } from "@/lib/dashboard";
 
-export default function SuggestedPage() {
+export const dynamic = "force-dynamic";
+
+export default async function SuggestedPage() {
+  const { suggested, sample, sourceNote } = await loadDashboard();
   return (
-    <Shell title="Suggested KPIs" subtitle="22 suggested measures. Five are now adopted and marked in purple.">
+    <Shell title="Suggested KPIs" subtitle="22 suggested measures. Five are now adopted and marked in purple." sample={sample} sourceNote={sourceNote}>
       <section className="grid kpis-4" style={{ marginBottom: 16 }}>
         {suggested.startHere.map((c) => (
           <div key={c.title} className="hero-dark">

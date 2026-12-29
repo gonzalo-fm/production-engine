@@ -1,6 +1,9 @@
-import { overview } from "@/lib/sample-data";
+import { loadDashboard } from "@/lib/dashboard";
+
+export const dynamic = "force-dynamic";
 
 export async function GET() {
+  const { overview } = await loadDashboard();
   const lines = [
     "metric,value",
     `hit_rate,${overview.hitRate}`,

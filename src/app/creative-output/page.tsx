@@ -1,10 +1,13 @@
 import { Shell, Filters } from "@/components/Shell";
 import { StackedWeeks } from "@/components/Charts";
-import { creativeOutput } from "@/lib/sample-data";
+import { loadDashboard } from "@/lib/dashboard";
 
-export default function CreativeOutputPage() {
+export const dynamic = "force-dynamic";
+
+export default async function CreativeOutputPage() {
+  const { creativeOutput, sample, sourceNote } = await loadDashboard();
   return (
-    <Shell title="Creative Output" subtitle="Videos produced per week, per batch and per subitem">
+    <Shell title="Creative Output" subtitle="Videos produced per week, per batch and per subitem" sample={sample} sourceNote={sourceNote}>
       <Filters items={[
         ["Date range", "16 Nov – 27 Dec 2026"],
         ["Week", "All 6 weeks"],

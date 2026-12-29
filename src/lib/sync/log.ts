@@ -35,7 +35,7 @@ export async function withSyncLog<T>(source: string, fn: () => Promise<{ rows: n
 
 export function requireCron(request: Request) {
   const secret = process.env.CRON_SECRET;
-  if (!secret) return true;
+  if (!secret) return false;
   const header = request.headers.get("authorization");
   return header === `Bearer ${secret}`;
 }

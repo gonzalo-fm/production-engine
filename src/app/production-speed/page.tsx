@@ -1,9 +1,12 @@
 import { Shell, Filters } from "@/components/Shell";
-import { speed } from "@/lib/sample-data";
+import { loadDashboard } from "@/lib/dashboard";
 
-export default function SpeedPage() {
+export const dynamic = "force-dynamic";
+
+export default async function SpeedPage() {
+  const { speed, sample, sourceNote } = await loadDashboard();
   return (
-    <Shell title="Production Speed" subtitle="Task created to finished, split by content type and stage">
+    <Shell title="Production Speed" subtitle="Task created to finished, split by content type and stage" sample={sample} sourceNote={sourceNote}>
       <Filters items={[
         ["Date range", "16 Nov – 27 Dec 2026"],
         ["Week", "All 6 weeks"],

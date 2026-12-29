@@ -21,11 +21,13 @@ export function Shell({
   subtitle,
   children,
   sample = true,
+  sourceNote,
 }: {
   title: string;
   subtitle: string;
   children: React.ReactNode;
   sample?: boolean;
+  sourceNote?: string;
 }) {
   const path = usePathname();
   return (
@@ -67,7 +69,7 @@ export function Shell({
         </div>
         {sample ? (
           <div className="banner">
-            Sample data matching the 29 Dec 2026 spec. Figures stay labeled until a live sync writes real rows into Supabase.
+            {sourceNote || "Sample data matching the 29 Dec 2026 spec. Figures stay labeled until a live sync writes real rows into Supabase."}
           </div>
         ) : null}
         {children}

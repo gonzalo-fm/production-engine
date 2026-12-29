@@ -1,9 +1,12 @@
 import { Shell, Filters } from "@/components/Shell";
-import { leaderboard } from "@/lib/sample-data";
+import { loadDashboard } from "@/lib/dashboard";
 
-export default function LeaderboardPage() {
+export const dynamic = "force-dynamic";
+
+export default async function LeaderboardPage() {
+  const { leaderboard, sample, sourceNote } = await loadDashboard();
   return (
-    <Shell title="Editor Leaderboard" subtitle="Ad spend, ROAS and CPA per editor, parsed from the ad name">
+    <Shell title="Editor Leaderboard" subtitle="Ad spend, ROAS and CPA per editor, parsed from the ad name" sample={sample} sourceNote={sourceNote}>
       <Filters items={[
         ["Date range", "16 Nov – 27 Dec 2026"],
         ["Week", "All 6 weeks"],

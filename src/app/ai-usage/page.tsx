@@ -1,12 +1,15 @@
 import { Shell, Filters } from "@/components/Shell";
 import { CreditBars, Donut } from "@/components/Charts";
-import { aiUsage } from "@/lib/sample-data";
+import { loadDashboard } from "@/lib/dashboard";
 
 const colors = ["#1f8a78", "#6d5bd0", "#e0a15a", "#3d6fd8", "#c8bfb0"];
 
-export default function AiUsagePage() {
+export const dynamic = "force-dynamic";
+
+export default async function AiUsagePage() {
+  const { aiUsage, sample, sourceNote } = await loadDashboard();
   return (
-    <Shell title="AI Usage & Cost" subtitle="Higgsfield credit usage across the org, by user, model and day">
+    <Shell title="AI Usage & Cost" subtitle="Higgsfield credit usage across the org, by user, model and day" sample={sample} sourceNote={sourceNote}>
       <Filters items={[
         ["Date range", "30 Nov – 29 Dec 2026"],
         ["Week", "Last 30 days"],

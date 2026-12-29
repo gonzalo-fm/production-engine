@@ -1,10 +1,13 @@
 import { Shell, Filters } from "@/components/Shell";
 import { Donut, Spark, StackedWeeks } from "@/components/Charts";
-import { overview } from "@/lib/sample-data";
+import { loadDashboard } from "@/lib/dashboard";
 
-export default function OverviewPage() {
+export const dynamic = "force-dynamic";
+
+export default async function OverviewPage() {
+  const { overview, sample, sourceNote } = await loadDashboard();
   return (
-    <Shell title="Production Overview" subtitle="How the creative team is performing at a glance">
+    <Shell title="Production Overview" subtitle="How the creative team is performing at a glance" sample={sample} sourceNote={sourceNote}>
       <Filters items={[
         ["Date range", "16 Nov – 27 Dec 2026"],
         ["Week", "All 6 weeks"],

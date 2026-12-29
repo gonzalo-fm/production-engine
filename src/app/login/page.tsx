@@ -29,7 +29,9 @@ export default function LoginPage() {
         <h1 style={{ fontFamily: "var(--font-serif), Georgia, serif", marginBottom: 8 }}>Production Engine</h1>
         <p className="sub">Sign in with a @tobioshop.com Google account.</p>
         <button className="btn" style={{ marginTop: 18 }} onClick={signIn}>Continue with Google</button>
-        <p style={{ marginTop: 16 }}><a href="/overview">Open the sample dashboard</a></p>
+        {process.env.NEXT_PUBLIC_ALLOW_SAMPLE_PREVIEW === "true" ? (
+          <p style={{ marginTop: 16 }}><a href="/overview">Open the sample dashboard</a></p>
+        ) : null}
         {error ? <p className="banner" style={{ marginTop: 16 }}>{error}</p> : null}
       </div>
     </div>
