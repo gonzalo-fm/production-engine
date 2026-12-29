@@ -11,11 +11,6 @@ const dashboards = [
   ["/ai-usage", "AI Usage & Cost"],
 ] as const;
 
-const spec = [
-  ["/suggested-kpis", "Suggested KPIs"],
-  ["/data-spec", "Data Spec"],
-] as const;
-
 export function Shell({
   title,
   subtitle,
@@ -38,10 +33,6 @@ export function Shell({
         <nav className="nav">
           <div className="nav-label">DASHBOARDS</div>
           {dashboards.map(([href, label]) => (
-            <Link key={href} href={href} className={path === href ? "active" : ""}>{label}</Link>
-          ))}
-          <div className="nav-label">SPEC</div>
-          {spec.map(([href, label]) => (
             <Link key={href} href={href} className={path === href ? "active" : ""}>{label}</Link>
           ))}
         </nav>

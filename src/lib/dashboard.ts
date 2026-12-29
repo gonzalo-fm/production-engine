@@ -4,7 +4,6 @@ import {
   leaderboard,
   overview,
   speed,
-  suggested,
 } from "@/lib/sample-data";
 import { supabaseAdmin, supabaseAnon } from "@/lib/supabase-admin";
 
@@ -16,7 +15,6 @@ export type DashboardData = {
   leaderboard: typeof leaderboard;
   aiUsage: typeof aiUsage;
   creativeOutput: typeof creativeOutput;
-  suggested: typeof suggested;
 };
 
 const LOCAL: DashboardData = {
@@ -27,7 +25,6 @@ const LOCAL: DashboardData = {
   leaderboard,
   aiUsage,
   creativeOutput,
-  suggested,
 };
 
 type MetaRow = { key: string; value: string };
@@ -49,7 +46,6 @@ function fromRows(rows: MetaRow[] | null): DashboardData | null {
       leaderboard: parsed.leaderboard ?? leaderboard,
       aiUsage: parsed.aiUsage ?? aiUsage,
       creativeOutput: parsed.creativeOutput ?? creativeOutput,
-      suggested: parsed.suggested ?? suggested,
     };
   } catch {
     return null;
